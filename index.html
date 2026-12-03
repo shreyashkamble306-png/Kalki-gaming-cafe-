@@ -1,145 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalki Gaming Cafe | Play. Compete. Chill.</title>
-<meta name="description" content="Book premium PC and PS5 gaming sessions, explore games and movie nights at Kalki Gaming Cafe.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080912">
+<title>Kalki Gaming Cafe | Play. Compete. Earn.</title>
 <style>
-:root{--bg:#080b12;--panel:#111722;--panel2:#161f2d;--line:#283449;--text:#f4f7fb;--muted:#9caec4;--lime:#c8ff43;--cyan:#53e5ff;--pink:#ff5b9d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#19334b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:950;letter-spacing:1px;font-size:20px}.brand span{color:var(--lime)}.navlinks{display:flex;gap:25px;color:#bdc9d9;font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#10150a;font-weight:850;border:0;border-radius:10px;padding:13px 19px;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.hero{padding:85px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(42px,6vw,78px);line-height:.98;margin:18px 0;letter-spacing:-3px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.heroart{min-height:360px;border:1px solid #34485f;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(140deg,#15243a,#0b111d 60%,#142c32);display:flex;align-items:center;justify-content:center}.heroart:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #c8ff4355;border-radius:50%;box-shadow:0 0 90px #53e5ff25,inset 0 0 90px #c8ff4315}.heroart .screen{z-index:1;text-align:center;transform:rotate(-7deg);border:2px solid #5be6ff;border-radius:16px;padding:24px 35px;background:#071019d9;box-shadow:0 0 35px #53e5ff30}.screen strong{display:block;font-size:36px;letter-spacing:3px;color:var(--lime)}.screen small{color:var(--cyan);letter-spacing:5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:60px}.stat{padding:20px;background:#101722;border:1px solid var(--line);border-radius:14px}.stat b{font-size:24px;color:var(--lime);display:block}.stat span{color:var(--muted);font-size:13px}.section{padding:65px 0}.sectionhead{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}.section h2{font-size:clamp(29px,4vw,43px);margin:8px 0}.sectionhead p{color:var(--muted);max-width:500px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.game,.movie{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.art{height:155px;display:flex;align-items:end;padding:15px;font-weight:900;font-size:20px;letter-spacing:1px;background:linear-gradient(145deg,#263d58,#0b111b)}.art.gta{background:linear-gradient(135deg,#62433d,#18131c)}.art.forza{background:linear-gradient(135deg,#1b5b72,#151b2b)}.art.val{background:linear-gradient(135deg,#672f51,#171327)}.art.fifa{background:linear-gradient(135deg,#3b6342,#111c17)}.art.ps{background:linear-gradient(135deg,#213f83,#11172c)}.art.movie{background:linear-gradient(135deg,#55315f,#171222)}.info{padding:15px}.info h3{margin:0 0 7px}.info p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}.tag{display:inline-block;font-size:11px;color:var(--lime);border:1px solid #c8ff4340;padding:5px 8px;border-radius:20px;margin-top:12px}.booking{display:grid;grid-template-columns:1fr .75fr;gap:24px}.bookbox,.billbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c3cfdd}input,select{background:#0b111a;color:white;border:1px solid #344156;border-radius:9px;padding:12px;font:inherit;width:100%}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slot{background:#0b111a;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:10px;cursor:pointer}.slot.selected{border-color:var(--lime);color:var(--lime);background:#c8ff4310}.billbox{height:fit-content;position:sticky;top:20px}.billrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}.billrow.total{font-size:22px;color:var(--lime);font-weight:900;border:0}.note{font-size:12px;color:var(--muted);line-height:1.5}.success{display:none;padding:14px;margin-top:15px;border-radius:10px;background:#c8ff4312;color:var(--lime);border:1px solid #c8ff4350}.location{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;background:linear-gradient(120deg,#142231,#101620);border:1px solid var(--line);padding:30px;border-radius:20px}.location p{color:var(--muted);line-height:1.7}.footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.phone{color:var(--lime);font-weight:800}
-@media(max-width:850px){.hero,.booking,.location{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hero{padding-top:55px}.heroart{min-height:260px}.billbox{position:static}.navlinks{display:none}.stats{margin-bottom:25px}}
-@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:9px}.art{height:115px;font-size:15px}.info{padding:11px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.slots{grid-template-columns:repeat(2,1fr)}.bookbox,.billbox{padding:17px}}
-
-.coinshop{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.coinpanel,.shoppanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.coinbalance{font-size:34px;font-weight:950;color:var(--lime);margin:8px 0}
-.codebox{background:#0b111a;border:1px dashed #65748a;border-radius:10px;padding:12px;font-weight:900;letter-spacing:2px;text-align:center}
-.shoprow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.shoprow.total{font-size:21px;color:var(--lime);font-weight:900;border:0}
-.coinactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.coinactions input{flex:1;min-width:130px}
-.coinnote{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
-@media(max-width:700px){.coinshop{grid-template-columns:1fr}}
-
+:root{--bg:#080912;--panel:#111426;--panel2:#171b31;--text:#f5f6ff;--muted:#a6abc4;--purple:#9b5cff;--cyan:#28d7e5;--line:#2b3150;--green:#35d39a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#26134b 0,transparent 34%),radial-gradient(ellipse at 90% 10%,#0d3543 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(100deg,var(--purple),#6548dd);color:white;font-weight:750;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}.brand{font-weight:950;letter-spacing:.8px;font-size:20px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:14px;flex-wrap:wrap}.hero{padding:66px 0 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.02;margin:12px 0 18px}.grad{background:linear-gradient(90deg,#fff,var(--cyan),#b98cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px}.heroart{min-height:300px;border:1px solid #45406f;border-radius:28px;background:linear-gradient(135deg,#21134a,#102b3c 65%,#17152e);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 90px #0008}.heroart:before,.heroart:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:250px;height:250px}.heroart:after{width:360px;height:360px}.console{font-size:92px;filter:drop-shadow(0 10px 25px #0009);z-index:1}.artlabel{position:absolute;bottom:20px;z-index:2;color:#d9ddff;font-weight:800;letter-spacing:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.section{padding:34px 0}.section h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:linear-gradient(160deg,#171b31,#0e1120);border:1px solid var(--line);border-radius:18px;padding:18px}.card .emoji{font-size:32px}.card h3{margin:8px 0 3px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;color:var(--cyan);font-size:12px;font-weight:800;margin-top:12px}
+.panel{background:#101426eF;border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c6cae0;font-weight:700}.field input,.field select{width:100%;background:#090d1b;color:white;border:1px solid #343b5d;border-radius:10px;padding:12px}.notice{background:#102d2c;border:1px solid #24675e;color:#b9f8e7;border-radius:12px;padding:12px;font-size:13px}.muted{color:var(--muted)}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{padding:9px 13px}.tabs button.active{outline:2px solid var(--cyan)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stat{font-size:27px;font-weight:900}.small{font-size:12px;color:var(--muted)}.list{display:grid;gap:9px}.item{padding:13px;background:#0b1020;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0;color:var(--muted);font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.navlinks{display:none}}@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.heroart{min-height:220px}.console{font-size:70px}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#">KALKI <span>GAMING CAFE</span></a><nav class="navlinks"><a href="#games">Games</a><a href="#movies">Movies</a><a href="#rewards">Rewards</a><a href="#booking">Book a slot</a><a href="#location">Location</a></nav><a class="btn" href="#booking">BOOK NOW ↗</a></header>
+<div class="wrap">
+<header class="nav"><a class="brand" href="#">KALKI <span>GAMING CAFE</span></a><nav class="navlinks"><a href="#games">Games</a><a href="#booking">Book</a><a href="#rewards">Rewards</a><a href="#account">Account</a></nav><button class="secondary" id="navAccount">Sign in</button></header>
 <main>
-<section class="wrap hero"><div><div class="eyebrow">Your next level starts here</div><h1>PLAY HARD.<br><em>STAY LEGEND.</em></h1><p>PC battles, PS5 adventures, big-screen movie nights and an atmosphere built for gamers. Bring your squad to Kalki Gaming Cafe.</p><div class="actions"><a class="btn" href="#booking">Reserve your session</a><a class="btn secondary" href="#games">Explore games</a></div></div><div class="heroart"><div class="screen"><small>WELCOME TO</small><strong>KALKI</strong><small>GAME • PLAY • REPEAT</small></div></div></section>
-<section class="wrap stats"><div class="stat"><b>PC ZONE</b><span>Competitive & casual gaming</span></div><div class="stat"><b>PS5 ARENA</b><span>Console sessions with friends</span></div><div class="stat"><b>MOVIE CLUB</b><span>Screen time beyond gaming</span></div></section>
-<section class="section wrap" id="games"><div class="sectionhead"><div><div class="eyebrow">Choose your world</div><h2>Featured games</h2></div><p>From open-world adventures to ranked matches. Ask us about the latest installed titles.</p></div><div class="cards">
-<div class="game"><div class="art gta">GTA V</div><div class="info"><h3>Grand Theft Auto V</h3><p>Open-world action and online chaos.</p><span class="tag">PC / CONSOLE*</span></div></div>
-<div class="game"><div class="art gta">GTA VI</div><div class="info"><h3>Grand Theft Auto VI</h3><p>Availability depends on launch, platform and cafe setup.</p><span class="tag">ASK FOR AVAILABILITY</span></div></div>
-<div class="game"><div class="art forza">FORZA 5</div><div class="info"><h3>Forza Horizon 5</h3><p>Race, drift and explore Mexico.</p><span class="tag">RACING</span></div></div>
-<div class="game"><div class="art val">VALORANT</div><div class="info"><h3>VALORANT</h3><p>5v5 tactical shooter. Lock in with your team.</p><span class="tag">PC • ESPORTS</span></div></div>
-<div class="game"><div class="art fifa">SPORTS</div><div class="info"><h3>Sports & party games</h3><p>Football, racing and multiplayer favorites.</p><span class="tag">SQUAD MODE</span></div></div>
-<div class="game"><div class="art ps">PS5 EXCLUSIVES</div><div class="info"><h3>PS5 game library</h3><p>Action, adventure, sports and co-op titles.</p><span class="tag">PS5</span></div></div>
-<div class="game"><div class="art">PC LIBRARY</div><div class="info"><h3>More PC games</h3><p>Popular online and offline games.</p><span class="tag">PC GAMING</span></div></div>
-<div class="game"><div class="art">YOUR GAME</div><div class="info"><h3>Have a request?</h3><p>Call us to check a title before booking.</p><span class="tag">CUSTOM REQUEST</span></div></div>
-</div><p class="note">*Game titles, platforms and availability are subject to the cafe's actual installed library and licensing.</p></section>
-<section class="section wrap" id="movies"><div class="sectionhead"><div><div class="eyebrow">More than just gaming</div><h2>Movie & chill lounge</h2></div><p>Take a break between matches with a cinematic hangout. Ask the team about available screenings and group sessions.</p></div><div class="cards">
-<div class="movie"><div class="art movie">CINEMA NIGHT</div><div class="info"><h3>Community Movie Nights</h3><p>Weekend watch parties, themed evenings and shared big-screen moments.</p><span class="tag">EVENTS</span></div></div>
-<div class="movie"><div class="art movie">ANIME CLUB</div><div class="info"><h3>Anime & Series Sessions</h3><p>Gather your crew for anime episodes, series marathons or fan nights.</p><span class="tag">FAN FAVORITES</span></div></div>
-<div class="movie"><div class="art movie">SQUAD LOUNGE</div><div class="info"><h3>Private Group Watch</h3><p>Celebrate birthdays, squad meetups or a special watch with friends.</p><span class="tag">GROUP BOOKINGS</span></div></div>
-<div class="movie"><div class="art movie">YOUR SCREEN TIME</div><div class="info"><h3>Suggest a Screening</h3><p>Tell us what you want to watch and check upcoming schedules by phone.</p><span class="tag">REQUEST A TITLE</span></div></div></div><p class="note">Screenings are subject to schedule, content rights and cafe confirmation.</p></section>
-
-<section class="section wrap" id="rewards">
-  <div class="sectionhead"><div><div class="eyebrow">Play more. Get rewarded.</div><h2>Coins & redeem codes</h2></div>
-    <p>Collect reward coins, convert them into a shopping discount code, and apply the code at checkout.</p>
-  </div>
-  <div class="coinshop">
-    <div class="coinpanel">
-      <div class="eyebrow">Your reward wallet</div>
-      <div class="coinbalance"><span id="coinBalance">0</span> coins</div>
-      <p class="note">Conversion rate: <b>1,000 coins = ₹100 discount</b>.</p>
-      <div class="coinactions">
-        <button class="btn" type="button" id="convertCoins">Convert 1,000 coins</button>
-      </div>
-      <div id="coinMessage" class="success" role="status"></div>
-      <div class="coinpanel" style="padding:14px;margin-top:15px;background:#0b111a">
-        <div class="note">Your latest redeem code</div>
-        <div id="generatedCode" class="codebox" style="margin-top:8px">No code yet</div>
-        <p class="coin note">Each generated code can be used once in this browser.</p>
-      </div>
-      <p class="coinnote">Demo note: this version stores coins and codes in this browser only. In this demo, a successful booking adds 100 coins. A real multi-customer system needs a secure server and database.</p>
-    </div>
-    <div class="shoppanel">
-      <div class="eyebrow">Shopping checkout demo</div>
-      <h3 style="margin-top:8px">Sample shopping cart</h3>
-      <div class="shoprow"><span>Gaming accessories</span><b>₹700</b></div>
-      <div class="shoprow"><span>Merchandise</span><b>₹300</b></div>
-      <div class="shoprow"><span>Subtotal</span><b>₹1,000</b></div>
-      <label for="redeemInput">Enter redeem code</label>
-      <div class="coinactions">
-        <input id="redeemInput" placeholder="e.g. KALKI-AB12CD" autocomplete="off">
-        <button class="btn" type="button" id="applyRedeem">Apply code</button>
-      </div>
-      <div class="shoprow"><span>Discount</span><b id="shopDiscount">₹0</b></div>
-      <div class="shoprow total"><span>Amount to pay</span><b id="shopTotal">₹1,000</b></div>
-      <div id="redeemMessage" class="success" role="status"></div>
-      <p class="coinnote">This is a checkout demonstration only; it does not process payments or connect to an external store.</p>
-    </div>
-  </div>
+<section class="hero"><div><div class="eyebrow">Your next level starts here</div><h1>PLAY. <span class="grad">COMPETE.</span><br>EARN REWARDS.</h1><p>Level up your day at Kalki Gaming Cafe. Choose a gaming PC, PS5 session or movie room, reserve your slot and collect reward coins.</p><div class="actions"><a class="btn" href="#booking">Book a session →</a><a class="btn secondary" href="#games">Explore games</a></div><p class="small" style="margin-top:18px">4 Gaming PCs · 3 PS5 stations · Movie watching</p></div><div class="heroart"><div class="console">🎮</div><div class="artlabel">KALKI • GAME ON</div></div></section>
+<section class="section" id="games"><h2>Choose your game</h2><p class="sub">Your favourite worlds, ready to play.</p><div class="grid">
+<div class="card"><div class="emoji">🏎️</div><h3>Forza Horizon 5</h3><p>Open-road racing and exploration.</p><span class="tag">RACING</span></div>
+<div class="card"><div class="emoji">🌆</div><h3>GTA 5</h3><p>Explore the open-world city.</p><span class="tag">OPEN WORLD</span></div>
+<div class="card"><div class="emoji">🚘</div><h3>GTA 6</h3><p>Ask the cafe about availability.</p><span class="tag">COMING / AVAILABILITY SUBJECT TO OWNER</span></div>
+<div class="card"><div class="emoji">🎯</div><h3>PUBG</h3><p>Team up and test your strategy.</p><span class="tag">BATTLE ROYALE</span></div></div></section>
+<section class="section"><h2>More ways to play</h2><p class="sub">Pick the experience that fits your mood.</p><div class="grid">
+<div class="card"><div class="emoji">🖥️</div><h3>4 Gaming PCs</h3><p>Four bookable PC stations.</p></div><div class="card"><div class="emoji">🎮</div><h3>3 PlayStation 5</h3><p>Three dedicated PS5 stations.</p></div><div class="card"><div class="emoji">🍿</div><h3>Movie Room</h3><p>Reserve a movie-watching session.</p></div><div class="card"><div class="emoji">🏆</div><h3>Kalki Rewards</h3><p>Earn coins on eligible completed sessions.</p></div></div></section>
+<section class="section" id="booking"><h2>Book your session</h2><p class="sub">Sign in first, then choose a resource and time. Your booking is pending until the cafe confirms it.</p>
+<div class="panel"><div id="configWarning" class="notice">Website setup needed: add your Supabase project URL and public anon key in the CONFIG section of this file before enabling live accounts and bookings.</div>
+<div id="bookingForm" class="hidden"><div class="two"><div class="field"><label>Session type</label><select id="category"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option><option value="MOVIE">Movie watching</option></select></div><div class="field"><label>Station</label><select id="resource"></select></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Start time</label><input id="start" type="time" value="16:00"></div><div class="field"><label>End time</label><input id="end" type="time" value="17:00"></div><div class="field"><label>Name for booking</label><input id="customerName" placeholder="Your name"></div></div><button id="bookBtn">Request booking</button><p class="small">No payment is collected on this website yet. Confirm price and payment directly with the cafe.</p><div id="bookingMsg" class="muted"></div></div></div>
 </section>
-
-<section class="section wrap" id="booking"><div class="sectionhead"><div><div class="eyebrow">Lock in your playtime</div><h2>Book a gaming slot</h2></div><p>Choose your setup, date, duration and a time slot. Select a time and submit a booking request. No rates are displayed.</p></div><div class="booking"><div class="bookbox"><form id="bookingForm"><div class="formgrid">
-<div class="field"><label for="name">Your name</label><input id="name" required placeholder="Player name"></div><div class="field"><label for="phone">Contact number</label><input id="phone" required type="tel" pattern="[0-9+() -]{7,}" placeholder="Your phone"></div>
-<div class="field"><label for="setup">Gaming setup</label><select id="setup"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option></select></div><div class="field"><label for="players">Players / systems</label><select id="players"><option value="1">1 player / system</option><option value="2">2 players / systems</option><option value="3">3 players / systems</option><option value="4">4 players / systems</option></select></div>
-<div class="field"><label for="date">Booking date</label><input type="date" id="date" required></div><div class="field"><label for="duration">Duration</label><select id="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></div>
-<div class="field full"><label>Available time slots (demo slots)</label><div class="slots" id="slots"><button class="slot selected" type="button">10:00 AM</button><button class="slot" type="button">12:00 PM</button><button class="slot" type="button">2:00 PM</button><button class="slot" type="button">4:00 PM</button><button class="slot" type="button">6:00 PM</button><button class="slot" type="button">8:00 PM</button></div></div>
-<div class="field full"><label for="game">Game / movie request</label><input id="game" placeholder="e.g. Valorant, GTA V, movie screening"></div>
-<div class="field full"><button class="btn" type="submit">Reserve this slot ↗</button></div></div></form><div class="success" id="success"></div></div>
-<aside class="billbox"><div class="eyebrow">Booking details</div><h3>Your session</h3><div class="billrow"><span>Platform</span><b id="billSetup">PC</b></div><div class="billrow"><span>Date</span><b id="billDate">Choose date</b></div><div class="billrow"><span>Time</span><b id="billSlot">10:00 AM</b></div><div class="billrow"><span>Duration</span><b id="hours">1 hour</b></div><div class="billrow"><span>Seats / systems</span><b id="count">1</b></div><p class="note">No prices are shown. The cafe will confirm availability and payment details directly.</p><a class="btn secondary" style="width:100%" href="tel:07039218288">Call cafe to confirm</a></aside></div></section>
-<section class="section wrap" id="location"><div class="location"><div><div class="eyebrow">Find your player hub</div><h2>Kalki Gaming Cafe</h2><p>Visit us for PC gaming, PS5 sessions and movie hangouts. Open the map for directions and call to confirm today's hours and availability.</p><p class="phone">☎ 07039218288</p><div class="actions"><a class="btn" href="https://maps.app.goo.gl/eg81QVPYPRXfHuRYA" target="_blank" rel="noopener">Open Google Maps ↗</a><a class="btn secondary" href="tel:07039218288">Call cafe</a></div></div><div class="heroart" style="min-height:220px"><div class="screen"><small>YOUR LOCAL</small><strong>GAME HUB</strong><small>SEE YOU IN THE ARENA</small></div></div></div></section>
+<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div></div><div id="authMsg" class="muted" style="margin-top:12px"></div></div></section>
+<section class="section" id="rewards"><h2>Coins to rewards</h2><p class="sub">A transparent rewards wallet for loyal players.</p><div class="panel"><div class="notice">Reward coins can be exchanged for Kalki-issued vouchers when the owner enables a conversion rate. These vouchers are not Amazon or Flipkart discount codes. Codes from those stores require official partner-issued promotions.</div><p class="muted">Ask the cafe owner about the current coin earning and voucher conversion rules. The website will show your balance and issued codes after sign-in.</p></div></section>
+<section class="section"><h2>Find Kalki Gaming Cafe</h2><p class="sub">Open the cafe's shared map location for directions.</p><a class="btn" href="https://maps.app.goo.gl/4jwZyovxVMbktS2w9?g_st=ac" target="_blank" rel="noopener">Open location in Google Maps ↗</a></section>
 </main>
-<footer class="wrap footer"><span>© <span id="year"></span> Kalki Gaming Cafe. Play fair. Play together.</span><span>Designed for gamers • PC / PS5 / Movies</span></footer>
+<footer><div class="row"><strong>KALKI GAMING CAFE</strong><span>Play fair. Have fun. Level up.</span></div><p>Bookings are requests until confirmed by the cafe. Prices, opening hours, game availability and rewards are set by the owner.</p></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let selectedSlot="10:00 AM";
-const $=id=>document.getElementById(id);
-const slotButtons=[...document.querySelectorAll(".slot")];
-function updateSummary(){
-  $("billSetup").textContent=$("setup").value;
-  $("billDate").textContent=$("date").value||"Choose date";
-  $("billSlot").textContent=selectedSlot;
-  $("hours").textContent=$("duration").value+" hour(s)";
-  $("count").textContent=$("players").value;
+// CONFIG: Replace both values with your Supabase Project URL and anon/public key.
+// Never paste your service_role key here.
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const $ = id => document.getElementById(id);
+let sb = null, currentUser = null, resources = [];
+if (configured && window.supabase) {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  $("configWarning").classList.add("hidden"); $("bookingForm").classList.remove("hidden");
+  init();
 }
-["setup","players","duration","date"].forEach(id=>$(id).addEventListener("change",updateSummary));
-slotButtons.forEach(btn=>btn.addEventListener("click",()=>{
-  slotButtons.forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");
-  selectedSlot=btn.textContent.trim();updateSummary();
-}));
-const today=new Date();
-$("date").min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-$("year").textContent=today.getFullYear();
-function getBookings(){try{return JSON.parse(localStorage.getItem("kalkiBookings")||"[]")}catch(e){return []}}
-function saveBookings(list){localStorage.setItem("kalkiBookings",JSON.stringify(list))}
-function refreshSlots(){
-  const date=$("date").value;
-  const booked=getBookings().filter(b=>b.date===date && b.setup===$("setup").value);
-  slotButtons.forEach(btn=>{
-    const time=btn.textContent.trim(),taken=booked.some(b=>b.slot===time);
-    btn.disabled=taken;btn.style.opacity=taken?".38":"1";btn.title=taken?"Already booked on this browser":"Available demo slot";
-    if(taken&&time===selectedSlot){const next=slotButtons.find(x=>!x.disabled);if(next){slotButtons.forEach(b=>b.classList.remove("selected"));next.classList.add("selected");selectedSlot=next.textContent.trim()}}
-  });updateSummary();
+$("navAccount").onclick = () => location.hash = "account";
+$("category").onchange = populateResources;
+$("signupBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in."); };
+$("loginBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Signed in."); };
+$("logoutBtn").onclick = async () => { await sb.auth.signOut(); };
+$("bookBtn").onclick = async () => {
+  if(!currentUser) return $("bookingMsg").textContent="Please sign in first.";
+  const payload={p_resource_id:Number($("resource").value),p_customer_name:$("customerName").value.trim(),p_booking_date:$("date").value,p_start_time:$("start").value,p_end_time:$("end").value};
+  if(!payload.p_customer_name || !payload.p_booking_date || !payload.p_start_time || !payload.p_end_time) return $("bookingMsg").textContent="Complete all booking fields.";
+  $("bookBtn").disabled=true; $("bookingMsg").textContent="Sending booking request…";
+  const {error}=await sb.rpc("create_booking",payload);
+  $("bookBtn").disabled=false; $("bookingMsg").textContent=error ? error.message : "Booking request submitted! It is pending owner confirmation.";
+  if(!error) loadAccount();
+};
+function msg(t){$("authMsg").textContent=t} function configMsg(){msg("Add your Supabase URL and anon public key in this file first.")}
+async function init(){
+  const {data}=await sb.auth.getSession(); currentUser=data.session?.user||null; await refreshUI();
+  sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null; setTimeout(refreshUI,0)});
+  const today=new Date(); $("date").min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const {data:r,error}=await sb.from("resources").select("id,name,category,is_active").eq("is_active",true).order("id");
+  if(error){$("bookingMsg").textContent=error.message;return} resources=r||[];populateResources();
 }
-$("date").addEventListener("change",refreshSlots);$("setup").addEventListener("change",refreshSlots);
-$("bookingForm").addEventListener("submit",e=>{
- e.preventDefault();
- if(!$("date").value){$("date").reportValidity();return}
- const existing=getBookings();
- if(existing.some(b=>b.date===$("date").value&&b.slot===selectedSlot&&b.setup===$("setup").value)){
-  alert("That setup and time slot is already booked in this browser. Please select another slot.");refreshSlots();return;
- }
- const booking={id:"KGC-"+Date.now().toString().slice(-7),name:$("name").value.trim(),phone:$("phone").value.trim(),setup:$("setup").value,players:$("players").value,date:$("date").value,slot:selectedSlot,duration:$("duration").value,request:$("game").value.trim(),created:new Date().toISOString()};
- existing.push(booking);saveBookings(existing);
-  setStore("kalkiRewardCoins",getStore("kalkiRewardCoins",0)+100);
- const msg=`Booking request saved on this device!\nBooking ID: ${booking.id}\nName: ${booking.name}\nPlatform: ${booking.setup}\nDate: ${booking.date}\nTime: ${booking.slot}\nDuration: ${booking.duration} hour(s)\nSeats/systems: ${booking.players}\nRequest: ${booking.request||"None"}\n\nPlease call 07039218288 to confirm your booking with the cafe.`;
- $("success").style.display="block";$("success").textContent=msg+"\n100 demo reward coins added to your wallet.";
-  refreshWallet();
- refreshSlots();
-});
-updateSummary();refreshSlots();
+function populateResources(){const cat=$("category").value;const items=resources.filter(r=>r.category===cat);$("resource").innerHTML=items.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");}
+async function refreshUI(){
+  $("authArea").classList.toggle("hidden",!!currentUser);$("userArea").classList.toggle("hidden",!currentUser);$("navAccount").textContent=currentUser?"My account":"Sign in";
+  if(currentUser){$("userEmail").textContent=currentUser.email||"";await loadAccount();}
+}
+async function loadAccount(){
+  const [w,b,c]=await Promise.all([
+    sb.from("wallets").select("coins").eq("user_id",currentUser.id).maybeSingle(),
+    sb.from("bookings").select("id,customer_name,booking_date,start_time,end_time,status,resources(name)").eq("customer_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+    sb.from("redeem_codes").select("code,discount_amount,status,expires_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
+  ]);
+  $("coinBalance").textContent=w.data?.coins??0;
+  $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.resources?.name||"Session")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
+  $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No codes yet.");
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
 </body></html>
