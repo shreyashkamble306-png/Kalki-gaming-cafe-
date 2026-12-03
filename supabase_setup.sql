@@ -1,4 +1,4 @@
--- KALKI GAMING CAFE: secure Supabase setup
+b_publishable_Y_IYDGob1HgRHRCNhdtFqQ_b3-A6sbR- KALKI GAMING CAFE: secure Supabase setup
 -- Run in Supabase SQL Editor AFTER the initial tables have been created.
 -- Safe to re-run for the policies/functions below.
 create extension if not exists btree_gist;
