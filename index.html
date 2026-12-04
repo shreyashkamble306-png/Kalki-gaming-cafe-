@@ -32,7 +32,7 @@ button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}
 <div id="bookingForm" class="hidden"><div class="two"><div class="field"><label>Session type</label><select id="category"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option><option value="MOVIE">Movie watching</option></select></div><div class="field"><label>Station</label><select id="resource"></select></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Start time</label><input id="start" type="time" value="16:00"></div><div class="field"><label>End time</label><input id="end" type="time" value="17:00"></div><div class="field"><label>Name for booking</label><input id="customerName" placeholder="Your name"></div></div><button id="bookBtn">Request booking</button><p class="small">No payment is collected on this website yet. Confirm price and payment directly with the cafe.</p><div id="bookingMsg" class="muted"></div></div></div>
 </section>
 <section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div></div><div id="authMsg" class="muted" style="margin-top:12px"></div></div></section>
-<section class="section" id="rewards"><h2>Coins to rewards</h2><p class="sub">A transparent rewards wallet for loyal players.</p><div class="panel"><div class="notice">Reward coins can be exchanged for Kalki-issued vouchers when the owner enables a conversion rate. These vouchers are not Amazon or Flipkart discount codes. Codes from those stores require official partner-issued promotions.</div><p class="muted">Ask the cafe owner about the current coin earning and voucher conversion rules. The website will show your balance and issued codes after sign-in.</p></div></section>
+<section class="section" id="rewards"><h2>Coins to rewards</h2><p class="sub">Exchange your Kalki coins for cafe discount vouchers.</p><div class="panel"><div class="notice">Current rate: 50 coins = ₹10 discount. This rate can be changed later by the cafe owner. Vouchers are valid only at Kalki Gaming Cafe.</div><div class="field"><label>Choose your discount</label><select id="rewardAmount"><option value="10">₹10 discount — 50 coins</option><option value="20">₹20 discount — 100 coins</option><option value="50">₹50 discount — 250 coins</option><option value="100">₹100 discount — 500 coins</option></select></div><button id="claimRewardBtn" disabled>Sign in to claim voucher</button><p id="rewardMsg" class="muted small">Sign in to view your balance and claim a voucher.</p><p class="small muted">Each voucher has a unique code and can be used once at the cafe.</p></div></section>
 <section class="section"><h2>Find Kalki Gaming Cafe</h2><p class="sub">Open the cafe's shared map location for directions.</p><a class="btn" href="https://maps.app.goo.gl/4jwZyovxVMbktS2w9?g_st=ac" target="_blank" rel="noopener">Open location in Google Maps ↗</a></section>
 </main>
 <footer><div class="row"><strong>KALKI GAMING CAFE</strong><span>Play fair. Have fun. Level up.</span></div><p>Bookings are requests until confirmed by the cafe. Prices, opening hours, game availability and rewards are set by the owner.</p></footer>
@@ -56,6 +56,17 @@ $("category").onchange = populateResources;
 $("signupBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in."); };
 $("loginBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Signed in."); };
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); };
+$("claimRewardBtn").onclick = async () => {
+  if (!currentUser) { $("rewardMsg").textContent="Please sign in first."; return; }
+  const amount=Number($("rewardAmount").value);
+  $("claimRewardBtn").disabled=true; $("rewardMsg").textContent="Creating your voucher…";
+  const {data,error}=await sb.rpc("claim_kalki_voucher",{p_discount_amount:amount});
+  $("claimRewardBtn").disabled=false;
+  if(error){$("rewardMsg").textContent="Could not create voucher: "+error.message;return;}
+  const result=Array.isArray(data)?data[0]:data;
+  $("rewardMsg").textContent=result?.code ? "Voucher created! Your code: "+result.code : "Voucher created. Refresh your account to see it.";
+  await loadAccount();
+};
 $("bookBtn").onclick = async () => {
   if(!currentUser) return $("bookingMsg").textContent="Please sign in first.";
   const payload={p_resource_id:Number($("resource").value),p_customer_name:$("customerName").value.trim(),p_booking_date:$("date").value,p_start_time:$("start").value,p_end_time:$("end").value};
@@ -80,13 +91,15 @@ async function refreshUI(){
 }
 async function loadAccount(){
   const [w,b,c]=await Promise.all([
-    sb.from("wallets").select("coins").eq("user_id",currentUser.id).maybeSingle(),
-    sb.from("bookings").select("id,customer_name,booking_date,start_time,end_time,status,resources(name)").eq("customer_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
-    sb.from("redeem_codes").select("code,discount_amount,status,expires_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
+    sb.from("profiles").select("coins").eq("id",currentUser.id).maybeSingle(),
+    sb.from("bookings").select("id,customer_name,booking_date,status").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+    sb.rpc("get_my_kalki_vouchers")
   ]);
   $("coinBalance").textContent=w.data?.coins??0;
-  $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.resources?.name||"Session")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
-  $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No codes yet.");
+  $("rewardMsg").textContent="Your balance: "+(w.data?.coins??0)+" coins. 50 coins = ₹10 discount.";
+  $("claimRewardBtn").disabled=false; $("claimRewardBtn").textContent="Claim voucher";
+  $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.customer_name||"Gaming session")}</strong><br><span class="small">${escapeHtml(x.booking_date)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
+  $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${x.is_used?"USED":"READY"}</span></div>`).join(""):"No codes yet.");
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
