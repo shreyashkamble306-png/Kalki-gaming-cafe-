@@ -99,7 +99,7 @@ async function loadAccount(){
   $("rewardMsg").textContent="Your balance: "+(w.data?.coins??0)+" coins. 50 coins = ₹10 discount.";
   $("claimRewardBtn").disabled=false; $("claimRewardBtn").textContent="Claim voucher";
   $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.customer_name||"Gaming session")}</strong><br><span class="small">${escapeHtml(x.booking_date)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
-  $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${x.is_used?"USED":"READY"}</span></div>`).join(""):"No codes yet.");
+  $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${x.status==="used"?"USED":"READY"}</span></div>`).join(""):"No codes yet.");
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
