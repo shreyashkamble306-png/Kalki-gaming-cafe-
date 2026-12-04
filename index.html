@@ -41,9 +41,9 @@ button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}
 <script>
 // CONFIG: Replace both values with your Supabase Project URL and anon/public key.
 // Never paste your service_role key here.
-  const SUPABASE_URL = "YOUR_ACTUAL_URL";https://hoyececcmdbgwzmoldae.supabase.co
-const SUPABASE_ANON_KEY = "YOUR_ACTUAL_KEY";sb_publishable_Y_IYDGob1HgRHRCNhdtFqQ_b3-A6sbR
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+  const SUPABASE_URL = "https://hoyececcmdbgwzmoldae.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_Y_IYDGob1HgRHRCNhdtFqQ_b3-A6sbR";
+  const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const $ = id => document.getElementById(id);
 let sb = null, currentUser = null, resources = [];
 if (configured && window.supabase) {
@@ -90,17 +90,5 @@ async function loadAccount(){
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
-<!-- Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-</script>/body></html>
+</body>
+</html>
