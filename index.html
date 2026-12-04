@@ -31,7 +31,7 @@ button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}
 <div class="panel"><div id="configWarning" class="notice">Website setup needed: add your Supabase project URL and public anon key in the CONFIG section of this file before enabling live accounts and bookings.</div>
 <div id="bookingForm" class="hidden"><div class="two"><div class="field"><label>Session type</label><select id="category"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option><option value="MOVIE">Movie watching</option></select></div><div class="field"><label>Station</label><select id="resource"></select></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Start time</label><input id="start" type="time" value="16:00"></div><div class="field"><label>End time</label><input id="end" type="time" value="17:00"></div><div class="field"><label>Name for booking</label><input id="customerName" placeholder="Your name"></div></div><button id="bookBtn">Request booking</button><p class="small">No payment is collected on this website yet. Confirm price and payment directly with the cafe.</p><div id="bookingMsg" class="muted"></div></div></div>
 </section>
-<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div></div><div id="authMsg" class="muted" style="margin-top:12px"></div></div></section>
+<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div><div id="adminPanel" class="hidden" style="margin-top:24px;border-top:1px solid var(--line);padding-top:18px"><h3>Admin — Booking requests</h3><p class="small">Only approved cafe admins can see and manage all bookings.</p><div id="adminMsg" class="muted small"></div><div id="adminBookings" class="list"></div></div></div><div id="authMsg" class="muted" style="margin-top:12px"></div></div></section>
 <section class="section" id="rewards"><h2>Coins to rewards</h2><p class="sub">Exchange your Kalki coins for cafe discount vouchers.</p><div class="panel"><div class="notice">Current rate: 50 coins = ₹10 discount. This rate can be changed later by the cafe owner. Vouchers are valid only at Kalki Gaming Cafe.</div><div class="field"><label>Choose your discount</label><select id="rewardAmount"><option value="10">₹10 discount — 50 coins</option><option value="20">₹20 discount — 100 coins</option><option value="50">₹50 discount — 250 coins</option><option value="100">₹100 discount — 500 coins</option></select></div><button id="claimRewardBtn" disabled>Sign in to claim voucher</button><p id="rewardMsg" class="muted small">Sign in to view your balance and claim a voucher.</p><p class="small muted">Each voucher has a unique code and can be used once at the cafe.</p></div></section>
 <section class="section"><h2>Find Kalki Gaming Cafe</h2><p class="sub">Open the cafe's shared map location for directions.</p><a class="btn" href="https://maps.app.goo.gl/4jwZyovxVMbktS2w9?g_st=ac" target="_blank" rel="noopener">Open location in Google Maps ↗</a></section>
 </main>
@@ -73,8 +73,13 @@ $("bookBtn").onclick = async () => {
   if(!payload.p_customer_name || !payload.p_booking_date || !payload.p_start_time || !payload.p_end_time) return $("bookingMsg").textContent="Complete all booking fields.";
   $("bookBtn").disabled=true; $("bookingMsg").textContent="Sending booking request…";
   const {error}=await sb.rpc("create_booking",payload);
-  $("bookBtn").disabled=false; $("bookingMsg").textContent=error ? error.message : "Booking request submitted! It is pending owner confirmation.";
-  if(!error) loadAccount();
+  $("bookBtn").disabled=false;
+  if(error){$("bookingMsg").textContent=error.message;return;}
+  const resourceName=resources.find(r=>r.id===payload.p_resource_id)?.name||"Gaming session";
+  const waText=`New Kalki Gaming Cafe booking request%0AName: ${encodeURIComponent(payload.p_customer_name)}%0ASession: ${encodeURIComponent(resourceName)}%0ADate: ${encodeURIComponent(payload.p_booking_date)}%0ATime: ${encodeURIComponent(payload.p_start_time)} - ${encodeURIComponent(payload.p_end_time)}%0AStatus: Pending confirmation`;
+  const waUrl=`https://wa.me/917039218288?text=${waText}`;
+  $("bookingMsg").innerHTML=`Booking request submitted! It is pending owner confirmation. <a class="btn secondary" style="margin-top:10px" href="${waUrl}" target="_blank" rel="noopener">Notify cafe on WhatsApp</a><div class="small">Tap the button to open WhatsApp with the booking details. You must press Send in WhatsApp.</div>`;
+  loadAccount();
 };
 function msg(t){$("authMsg").textContent=t} function configMsg(){msg("Add your Supabase URL and anon public key in this file first.")}
 async function init(){
@@ -100,6 +105,32 @@ async function loadAccount(){
   $("claimRewardBtn").disabled=false; $("claimRewardBtn").textContent="Claim voucher";
   $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.customer_name||"Gaming session")}</strong><br><span class="small">${escapeHtml(x.booking_date)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
   $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${x.status==="used"?"USED":"READY"}</span></div>`).join(""):"No codes yet.");
+  await loadAdminPanel();
+}
+async function loadAdminPanel(){
+  const panel=$("adminPanel");
+  if(!currentUser){panel.classList.add("hidden");return;}
+  const check=await sb.rpc("is_kalki_admin");
+  if(check.error || check.data!==true){panel.classList.add("hidden");return;}
+  panel.classList.remove("hidden");
+  $("adminMsg").textContent="Loading booking requests…";
+  const {data:rows,error}=await sb.from("bookings").select("id,customer_name,booking_date,start_time,end_time,status,resource_id,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error){$("adminMsg").textContent="Could not load bookings: "+error.message;$("adminBookings").innerHTML="";return;}
+  $("adminMsg").textContent=rows?.length?`${rows.length} booking request(s)`:"No booking requests yet.";
+  $("adminBookings").innerHTML=(rows||[]).map(x=>{
+    const status=x.status==="cancelled"?"Rejected":(x.status||"Pending");
+    const canManage=x.status==="pending";
+    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · Resource #${x.resource_id}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span>${canManage?`<span class="actions"><button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button></span>`:""}</div>`;
+  }).join("");
+  $("adminBookings").onclick=async ev=>{
+    const btn=ev.target.closest("button[data-booking][data-status]");
+    if(!btn)return;
+    btn.disabled=true;$("adminMsg").textContent="Updating booking…";
+    const {error:updateError}=await sb.rpc("admin_set_booking_status",{p_booking_id:btn.dataset.booking,p_status:btn.dataset.status});
+    if(updateError){$("adminMsg").textContent="Update failed: "+updateError.message;btn.disabled=false;return;}
+    await loadAdminPanel();
+    $("adminMsg").textContent="Booking status updated.";
+  };
 }
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
