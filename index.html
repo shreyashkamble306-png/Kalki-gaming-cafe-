@@ -85,7 +85,7 @@ if (configured && window.supabase) {
 }
 $("navAccount").onclick = () => location.hash = "account";
 $("category").onchange = populateResources;
-$("signupBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in."); };
+$("signupBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:"https://shreyashkamble306-png.github.io/Kalki-gaming-cafe-/"}}); msg(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in."); };
 $("loginBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Signed in."); };
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); };
 $("claimShopBtn").onclick = async () => {
