@@ -1,4 +1,4 @@
-y<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,17 @@ button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}
 <div class="panel"><div id="configWarning" class="notice">Website setup needed: add your Supabase project URL and public anon key in the CONFIG section of this file before enabling live accounts and bookings.</div>
 <div id="bookingForm" class="hidden"><div class="two"><div class="field"><label>Session type</label><select id="category"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option><option value="MOVIE">Movie watching</option></select></div><div class="field"><label>Station</label><select id="resource"></select></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Start time</label><input id="start" type="time" value="16:00"></div><div class="field"><label>End time</label><input id="end" type="time" value="17:00"></div><div class="field"><label>Name for booking</label><input id="customerName" placeholder="Your name"></div></div><button id="bookBtn">Request booking</button><p class="small">No payment is collected on this website yet. Confirm price and payment directly with the cafe.</p><div id="bookingMsg" class="muted"></div></div></div>
 </section>
-<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div><div id="adminPanel" class="hidden" style="margin-top:24px;border-top:1px solid var(--line);padding-top:18px"><h3>Admin — Booking requests</h3><p class="small">Only approved cafe admins can see and manage all bookings.</p><div id="adminMsg" class="muted small"></div><div id="adminBookings" class="list"></div>
+<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div><div id="adminPanel" class="hidden" style="margin-top:24px;border-top:1px solid var(--line);padding-top:18px"><h3>Admin — Booking requests</h3><p class="small">Only approved cafe admins can see and manage all bookings.</p><div id="adminMsg" class="muted small"></div><div id="adminBookings" class="list"></div><div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+<h3>Admin — Award customer coins</h3>
+<p class="small">Add coins after a completed gaming session. Enter the email address the customer uses to sign in.</p>
+<div class="field"><label>Customer email</label><input id="awardEmail" type="email" autocomplete="off" placeholder="Customer login email"></div>
+<div class="two">
+<div class="field"><label>Coins to award</label><input id="awardCoins" type="number" min="1" max="10000" step="1" placeholder="e.g. 50"></div>
+<div class="field"><label>Reason</label><input id="awardReason" maxlength="120" placeholder="Completed gaming session"></div>
+</div>
+<button id="awardCoinsBtn" type="button">Award coins</button>
+<div id="awardMsg" class="small muted" style="margin-top:10px"></div>
+</div>
 <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
 <h3>Admin — Add genuine shopping vouchers</h3>
 <p class="small">Enter unused Amazon or Flipkart voucher codes issued by the brand or an authorized provider. Codes are stored privately and are never shown in the public website.</p>
@@ -168,6 +178,21 @@ async function loadAdminPanel(){
     const canManage=x.status==="pending";
     return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · Resource #${x.resource_id}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span>${canManage?`<span class="actions"><button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button></span>`:""}</div>`;
   }).join("");
+  $("awardCoinsBtn").onclick=async()=>{
+    const email=$("awardEmail").value.trim();
+    const coins=Number($("awardCoins").value);
+    const reason=$("awardReason").value.trim()||"Completed gaming session";
+    if(!email||!Number.isInteger(coins)||coins<1||coins>10000){
+      $("awardMsg").textContent="Enter a valid customer email and coin amount (1–10,000).";return;
+    }
+    $("awardCoinsBtn").disabled=true;
+    $("awardMsg").textContent="Awarding coins…";
+    const {data,error}=await sb.rpc("admin_award_kalki_coins",{
+      p_email:email,p_coins:coins,p_description:reason
+    });
+    $("awardCoinsBtn").disabled=false;
+    $("awardMsg").textContent=error?"Could not award coins: "+error.message:(data||"Coins awarded successfully");
+  };
   $("adminBookings").onclick=async ev=>{
     const btn=ev.target.closest("button[data-booking][data-status]");
     if(!btn)return;
