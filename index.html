@@ -31,7 +31,7 @@ button.secondary,.btn.secondary{background:#202640;border:1px solid var(--line)}
 <div class="panel"><div id="configWarning" class="notice">Website setup needed: add your Supabase project URL and public anon key in the CONFIG section of this file before enabling live accounts and bookings.</div>
 <div id="bookingForm" class="hidden"><div class="two"><div class="field"><label>Session type</label><select id="category"><option value="PC">Gaming PC</option><option value="PS5">PlayStation 5</option><option value="MOVIE">Movie watching</option></select></div><div class="field"><label>Station</label><select id="resource"></select></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Start time</label><input id="start" type="time" value="16:00"></div><div class="field"><label>End time</label><input id="end" type="time" value="17:00"></div><div class="field"><label>Name for booking</label><input id="customerName" placeholder="Your name"></div></div><button id="bookBtn">Request booking</button><p class="small">No payment is collected on this website yet. Confirm price and payment directly with the cafe.</p><div id="bookingMsg" class="muted"></div></div></div>
 </section>
-<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div><div id="adminPanel" class="hidden" style="margin-top:24px;border-top:1px solid var(--line);padding-top:18px"><h3>Admin — Booking requests</h3><p class="small">Only approved cafe admins can see and manage all bookings.</p><div id="adminMsg" class="muted small"></div><div id="adminBookings" class="list"></div><div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+<section class="section" id="account"><h2>Your account</h2><p class="sub">Sign in to request bookings and view your reward balance.</p><div class="panel"><div id="authArea"><div class="two"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div></div><div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="loginBtn">Sign in</button><button class="secondary" id="resendBtn" type="button">Resend confirmation email</button><button class="secondary" id="resetBtn" type="button">Forgot password?</button></div></div><div id="userArea" class="hidden"><div class="row"><div><div class="small">SIGNED IN AS</div><strong id="userEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div><div class="two" style="margin-top:20px"><div class="card"><div class="small">KALKI COINS</div><div class="stat" id="coinBalance">—</div><div class="small">Coins are added by the cafe after eligible completed sessions.</div></div><div class="card"><div class="small">YOUR REDEEM CODES</div><div id="codes" class="small">No codes loaded.</div></div></div><div style="margin-top:18px"><h3>Your bookings</h3><div id="myBookings" class="list muted">No bookings loaded.</div></div><div id="adminPanel" class="hidden" style="margin-top:24px;border-top:1px solid var(--line);padding-top:18px"><h3>Admin — Booking requests</h3><p class="small">Only approved cafe admins can see and manage all bookings.</p><div id="adminMsg" class="muted small"></div><div id="adminBookings" class="list"></div><div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
 <h3>Admin — Award customer coins</h3>
 <p class="small">Add coins after a completed gaming session. Enter the email address the customer uses to sign in.</p>
 <div class="field"><label>Customer email</label><input id="awardEmail" type="email" autocomplete="off" placeholder="Customer login email"></div>
@@ -85,8 +85,51 @@ if (configured && window.supabase) {
 }
 $("navAccount").onclick = () => location.hash = "account";
 $("category").onchange = populateResources;
-$("signupBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:"https://shreyashkamble306-png.github.io/Kalki-gaming-cafe-/"}}); msg(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in."); };
-$("loginBtn").onclick = async () => { if(!sb) return configMsg(); const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}); msg(error ? error.message : "Signed in."); };
+const AUTH_REDIRECT="https://shreyashkamble306-png.github.io/Kalki-gaming-cafe-/"; 
+function authError(error){
+  const m=(error?.message||"").toLowerCase();
+  if(m.includes("email not confirmed")) return "Please verify your email first. Check Inbox and Spam, or tap Resend confirmation email.";
+  if(m.includes("invalid login credentials")) return "Email or password is incorrect, or this account has not been confirmed. Verify your email and try again.";
+  if(m.includes("rate limit")||m.includes("too many")) return "Too many email attempts. Please wait before requesting another email.";
+  if(m.includes("password")) return error.message;
+  return error?.message||"Something went wrong. Please try again.";
+}
+$("signupBtn").onclick = async () => {
+  if(!sb) return configMsg();
+  const email=$("email").value.trim(), password=$("password").value;
+  if(!email||password.length<6){msg("Enter a valid email and a password of at least 6 characters.");return;}
+  $("signupBtn").disabled=true; msg("Creating account…");
+  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:AUTH_REDIRECT}});
+  $("signupBtn").disabled=false;
+  msg(error ? authError(error) : (data.session ? "Account created and signed in." : "Account created. Check Inbox and Spam for the confirmation email. After confirming, return here and sign in."));
+};
+$("loginBtn").onclick = async () => {
+  if(!sb) return configMsg();
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||!password){msg("Enter your email and password.");return;}
+  $("loginBtn").disabled=true; msg("Signing in…");
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  $("loginBtn").disabled=false;
+  msg(error ? authError(error) : "Signed in successfully.");
+};
+$("resendBtn").onclick=async()=>{
+  if(!sb)return configMsg();
+  const email=$("email").value.trim();
+  if(!email){msg("Enter your email first.");return;}
+  $("resendBtn").disabled=true;msg("Requesting a new confirmation email…");
+  const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:AUTH_REDIRECT}});
+  $("resendBtn").disabled=false;
+  msg(error?authError(error):"If this account still needs confirmation, a new email has been requested. Check Inbox and Spam.");
+};
+$("resetBtn").onclick=async()=>{
+  if(!sb)return configMsg();
+  const email=$("email").value.trim();
+  if(!email){msg("Enter your email first.");return;}
+  $("resetBtn").disabled=true;msg("Requesting password reset email…");
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT});
+  $("resetBtn").disabled=false;
+  msg(error?authError(error):"If the account exists, a password reset email has been requested. Check Inbox and Spam.");
+};
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); };
 $("claimShopBtn").onclick = async () => {
   if(!currentUser){$("shopMsg").textContent="Please sign in first.";return;}
@@ -150,14 +193,20 @@ async function refreshUI(){
 async function loadAccount(){
   const [w,b,c,shop]=await Promise.all([
     sb.from("profiles").select("coins").eq("id",currentUser.id).maybeSingle(),
-    sb.from("bookings").select("id,customer_name,booking_date,status").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+    sb.from("bookings").select("id,customer_name,booking_date,start_time,end_time,status,resource_id").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
     sb.rpc("get_my_kalki_vouchers"),
     sb.from("redeem_codes").select("code,brand,voucher_value,status,created_at").eq("user_id",currentUser.id).in("brand",["Amazon","Flipkart"]).order("created_at",{ascending:false}).limit(30)
   ]);
   $("coinBalance").textContent=w.data?.coins??0;
   $("rewardMsg").textContent="Your balance: "+(w.data?.coins??0)+" coins. 50 coins = ₹10 discount.";
   $("claimRewardBtn").disabled=false; $("claimRewardBtn").textContent="Claim voucher";
-  $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.customer_name||"Gaming session")}</strong><br><span class="small">${escapeHtml(x.booking_date)}</span></span><span class="tag">${escapeHtml(x.status)}</span></div>`).join(""):"No bookings yet.");
+  $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>{
+    const status=x.status==="confirmed"?"CONFIRMED":(x.status==="cancelled"?"REJECTED":"PENDING CONFIRMATION");
+    const resourceName=resources.find(r=>r.id===x.resource_id)?.name||"Gaming session";
+    const shareText=`Kalki Gaming Cafe booking update%0AName: ${encodeURIComponent(x.customer_name||"Customer")}%0ASession: ${encodeURIComponent(resourceName)}%0ADate: ${encodeURIComponent(x.booking_date)}%0ATime: ${encodeURIComponent(x.start_time||"")} - ${encodeURIComponent(x.end_time||"")}%0AStatus: ${encodeURIComponent(status)}`;
+    const shareUrl="https://wa.me/917039218288?text="+shareText;
+    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Gaming session")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time||"")}–${escapeHtml(x.end_time||"")}</span><br><span class="tag">${escapeHtml(status)}</span></span><a class="btn secondary" href="${shareUrl}" target="_blank" rel="noopener">Share updated status</a></div>`;
+  }).join(""):"No bookings yet.");
   $("codes").innerHTML=c.error?escapeHtml(c.error.message):(c.data?.length?c.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.code)}</strong><br><span class="small">₹${x.discount_amount} discount</span></span><span class="tag">${x.status==="used"?"USED":"READY"}</span></div>`).join(""):"No codes yet.");
   $("shopCodes").innerHTML=shop.error?escapeHtml(shop.error.message):(shop.data?.length?shop.data.map(x=>`<div class="item"><span><strong>${escapeHtml(x.brand)} ₹${Number(x.voucher_value)}</strong><br><span class="small">${escapeHtml(x.code)}</span></span><span class="tag">${escapeHtml(x.status||"unused")}</span></div>`).join(""):"No shopping vouchers claimed yet.");
   $("claimShopBtn").disabled=false; $("claimShopBtn").textContent="Redeem shopping voucher";
@@ -176,7 +225,10 @@ async function loadAdminPanel(){
   $("adminBookings").innerHTML=(rows||[]).map(x=>{
     const status=x.status==="cancelled"?"Rejected":(x.status||"Pending");
     const canManage=x.status==="pending";
-    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · Resource #${x.resource_id}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span>${canManage?`<span class="actions"><button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button></span>`:""}</div>`;
+    const resourceName=resources.find(r=>r.id===x.resource_id)?.name||("Resource #"+x.resource_id);
+    const waText=`Kalki Gaming Cafe booking update%0AName: ${encodeURIComponent(x.customer_name||"Customer")}%0ASession: ${encodeURIComponent(resourceName)}%0ADate: ${encodeURIComponent(x.booking_date)}%0ATime: ${encodeURIComponent(x.start_time)} - ${encodeURIComponent(x.end_time)}%0AStatus: ${encodeURIComponent(x.status==="confirmed"?"CONFIRMED":status.toUpperCase())}`;
+    const waUrl="https://wa.me/917039218288?text="+waText;
+    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · ${escapeHtml(resourceName)}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span><span class="actions">${canManage?`<button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button>`:`<a class="btn secondary" href="${waUrl}" target="_blank" rel="noopener">Share status on WhatsApp</a>`}</span></div>`;
   }).join("");
   $("awardCoinsBtn").onclick=async()=>{
     const email=$("awardEmail").value.trim();
