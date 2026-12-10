@@ -201,7 +201,7 @@ async function loadAccount(){
   $("rewardMsg").textContent="Your balance: "+(w.data?.coins??0)+" coins. 50 coins = ₹10 discount.";
   $("claimRewardBtn").disabled=false; $("claimRewardBtn").textContent="Claim voucher";
   $("myBookings").innerHTML=b.error?escapeHtml(b.error.message):(b.data?.length?b.data.map(x=>{
-    const status=x.status==="confirmed"?"CONFIRMED":(x.status==="cancelled"?"REJECTED":"PENDING CONFIRMATION");
+    const status=x.status==="confirmed"?"CONFIRMED":(x.status==="completed"?"COMPLETED":(x.status==="cancelled"?"REJECTED":"PENDING CONFIRMATION"));
     const resourceName=resources.find(r=>r.id===x.resource_id)?.name||"Gaming session";
     const shareText=`Kalki Gaming Cafe booking update%0AName: ${encodeURIComponent(x.customer_name||"Customer")}%0ASession: ${encodeURIComponent(resourceName)}%0ADate: ${encodeURIComponent(x.booking_date)}%0ATime: ${encodeURIComponent(x.start_time||"")} - ${encodeURIComponent(x.end_time||"")}%0AStatus: ${encodeURIComponent(status)}`;
     const shareUrl="https://wa.me/917039218288?text="+shareText;
@@ -223,12 +223,13 @@ async function loadAdminPanel(){
   if(error){$("adminMsg").textContent="Could not load bookings: "+error.message;$("adminBookings").innerHTML="";return;}
   $("adminMsg").textContent=rows?.length?`${rows.length} booking request(s)`:"No booking requests yet.";
   $("adminBookings").innerHTML=(rows||[]).map(x=>{
-    const status=x.status==="cancelled"?"Rejected":(x.status||"Pending");
+    const status=x.status==="cancelled"?"Rejected":(x.status==="completed"?"Completed":(x.status||"Pending"));
     const canManage=x.status==="pending";
+    const canComplete=x.status==="confirmed";
     const resourceName=resources.find(r=>r.id===x.resource_id)?.name||("Resource #"+x.resource_id);
     const waText=`Kalki Gaming Cafe booking update%0AName: ${encodeURIComponent(x.customer_name||"Customer")}%0ASession: ${encodeURIComponent(resourceName)}%0ADate: ${encodeURIComponent(x.booking_date)}%0ATime: ${encodeURIComponent(x.start_time)} - ${encodeURIComponent(x.end_time)}%0AStatus: ${encodeURIComponent(x.status==="confirmed"?"CONFIRMED":status.toUpperCase())}`;
     const waUrl="https://wa.me/917039218288?text="+waText;
-    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · ${escapeHtml(resourceName)}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span><span class="actions">${canManage?`<button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button>`:`<a class="btn secondary" href="${waUrl}" target="_blank" rel="noopener">Share status on WhatsApp</a>`}</span></div>`;
+    return `<div class="item"><span><strong>${escapeHtml(x.customer_name||"Customer")}</strong><br><span class="small">${escapeHtml(x.booking_date)} · ${escapeHtml(x.start_time)}–${escapeHtml(x.end_time)} · ${escapeHtml(resourceName)}</span><br><span class="tag">Status: ${escapeHtml(status)}</span></span><span class="actions">${canManage?`<button data-booking="${x.id}" data-status="confirmed">Confirm</button><button class="secondary" data-booking="${x.id}" data-status="cancelled">Reject</button>`:(canComplete?`<button data-booking="${x.id}" data-status="completed">Mark completed + award 50 coins</button>`:`<a class="btn secondary" href="${waUrl}" target="_blank" rel="noopener">Share status on WhatsApp</a>`)}</span></div>`;
   }).join("");
   $("awardCoinsBtn").onclick=async()=>{
     const email=$("awardEmail").value.trim();
